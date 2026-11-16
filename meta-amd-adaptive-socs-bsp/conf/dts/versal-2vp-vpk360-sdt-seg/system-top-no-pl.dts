@@ -5,6 +5,7 @@
         #size-cells = <0x2>;
         model = "Xilinx Versal vpk360 Eval board revA";
         board = "vpk360";
+        vivado-version = "2026.2";
         device_id = "xc2vp3602";
         xlnx,ddrmc5-debug-elf = "false";
         xlnx,ddrmc5-i2c-master = "PMC";
@@ -22,7 +23,7 @@
         };
 
         cpus_a72: cpus-a72@0 {
-                phandle = <0xa6>;
+                phandle = <0xa8>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -90,7 +91,7 @@
                  <0x0 0xf2100000 &ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream 0x0 0xf2100000 0x0 0x10000>,
                  <0x0 0xf6000000 &ps_wizard_0_pmcps_0_psv_pmc_ram_npi 0x0 0xf6000000 0x0 0x2000000>,
                  <0x0 0xf9000000 &gic_a72 0x0 0xf9000000 0x0 0x70000>,
-                 <0x0 0xfc000000 &ps_wizard_0_pmcps_0_psv_cpm6 0x0 0xfc000000 0x0 0x1000000>,
+                 <0x0 0x0 &ps_wizard_0_pmcps_0_psv_cpm6 0x0 0x0 0x0 0xfd000000>,
                  <0x0 0xfd000000 &cci 0x0 0xfd000000 0x0 0x100000>,
                  <0x0 0xfd1a0000 &ps_wizard_0_pmcps_0_psv_crf_0 0x0 0xfd1a0000 0x0 0x140000>,
                  <0x0 0xfd360000 &ps_wizard_0_pmcps_0_psv_fpd_afi_0 0x0 0xfd360000 0x0 0x10000>,
@@ -143,7 +144,7 @@
                 #ranges-size-cells = <0x2>;
 
                 psv_cortexa72_0: cpu@0 {
-                        phandle = <0xa0>;
+                        phandle = <0xa2>;
                         compatible = "arm,cortex-a72", "arm,armv8";
                         device_type = "cpu";
                         enable-method = "psci";
@@ -169,7 +170,7 @@
                 };
 
                 psv_cortexa72_1: cpu@1 {
-                        phandle = <0xa2>;
+                        phandle = <0xa4>;
                         compatible = "arm,cortex-a72", "arm,armv8";
                         device_type = "cpu";
                         enable-method = "psci";
@@ -219,7 +220,7 @@
         };
 
         cpus_microblaze_0: cpus_microblaze@0 {
-                phandle = <0xa7>;
+                phandle = <0xa9>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -262,7 +263,7 @@
                 #ranges-size-cells = <0x1>;
 
                 psv_pmc_0: cpu@0 {
-                        phandle = <0xa8>;
+                        phandle = <0xaa>;
                         compatible = "pmc-microblaze";
                         device_type = "cpu";
                         reg = <0x0>;
@@ -493,7 +494,7 @@
         };
 
         cpus_microblaze_1: cpus_microblaze@1 {
-                phandle = <0xa9>;
+                phandle = <0xab>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -582,7 +583,7 @@
                 #ranges-size-cells = <0x1>;
 
                 psv_psm_0: cpu@0 {
-                        phandle = <0xaa>;
+                        phandle = <0xac>;
                         compatible = "psm-microblaze";
                         device_type = "cpu";
                         reg = <0x1>;
@@ -812,7 +813,7 @@
         };
 
         cpus_r5_0: cpus-r5@0 {
-                phandle = <0xab>;
+                phandle = <0xad>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -872,6 +873,7 @@
                  <0xf1310000 &pmc_xppu 0xf1310000 0x10000>,
                  <0xf2100000 &ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream 0xf2100000 0x10000>,
                  <0xf6000000 &ps_wizard_0_pmcps_0_psv_pmc_ram_npi 0xf6000000 0x2000000>,
+                 <0x0 &ps_wizard_0_pmcps_0_psv_cpm6 0x0 0xfd000000>,
                  <0xfd000000 &cci 0xfd000000 0x100000>,
                  <0xfd1a0000 &ps_wizard_0_pmcps_0_psv_crf_0 0xfd1a0000 0x140000>,
                  <0xfd360000 &ps_wizard_0_pmcps_0_psv_fpd_afi_0 0xfd360000 0x10000>,
@@ -925,8 +927,18 @@
                 #ranges-address-cells = <0x1>;
                 #ranges-size-cells = <0x1>;
 
+                cpu-map {
+
+                        cluster0 {
+
+                                core0 {
+                                        cpu = <&psv_cortexr5_0>;
+                                };
+                        };
+                };
+
                 psv_cortexr5_0: cpu@0 {
-                        phandle = <0xac>;
+                        phandle = <0x86>;
                         compatible = "arm,cortex-r5";
                         device_type = "cpu";
                         reg = <0x0>;
@@ -944,7 +956,7 @@
         };
 
         cpus_r5_1: cpus-r5@1 {
-                phandle = <0xad>;
+                phandle = <0xae>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -1004,6 +1016,7 @@
                  <0xf1310000 &pmc_xppu 0xf1310000 0x10000>,
                  <0xf2100000 &ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream 0xf2100000 0x10000>,
                  <0xf6000000 &ps_wizard_0_pmcps_0_psv_pmc_ram_npi 0xf6000000 0x2000000>,
+                 <0x0 &ps_wizard_0_pmcps_0_psv_cpm6 0x0 0xfd000000>,
                  <0xfd000000 &cci 0xfd000000 0x100000>,
                  <0xfd1a0000 &ps_wizard_0_pmcps_0_psv_crf_0 0xfd1a0000 0x140000>,
                  <0xfd360000 &ps_wizard_0_pmcps_0_psv_fpd_afi_0 0xfd360000 0x10000>,
@@ -1057,11 +1070,21 @@
                 #ranges-address-cells = <0x1>;
                 #ranges-size-cells = <0x1>;
 
-                psv_cortexr5_1: cpu@1 {
-                        phandle = <0xae>;
+                cpu-map {
+
+                        cluster0 {
+
+                                core0 {
+                                        cpu = <&psv_cortexr5_1>;
+                                };
+                        };
+                };
+
+                psv_cortexr5_1: cpu@0 {
+                        phandle = <0x88>;
                         compatible = "arm,cortex-r5";
                         device_type = "cpu";
-                        reg = <0x1>;
+                        reg = <0x0>;
                         operating-points-v2 = <&cpu_opp_table>;
                         power-domains = <&versal_firmware 0x18110006>;
                         xlnx,is-cache-coherent = <0x0>;
@@ -1140,15 +1163,15 @@
         };
 
         versal_fpga: versal-fpga {
-                phandle = <0x87>;
+                phandle = <0x89>;
                 compatible = "xlnx,versal-fpga";
         };
 
         sensor0: versal-thermal-sensor {
-                phandle = <0x89>;
+                phandle = <0x8b>;
                 compatible = "xlnx,versal-thermal";
                 #thermal-sensor-cells = <0x1>;
-                io-channels = <&sysmon0 0x0>;
+                io-channels = <&sysmon0 0x9>;
                 io-channel-names = "sysmon-temp-channel";
         };
 
@@ -1234,7 +1257,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_acpu_gic";
 
                         gic_its: msi-controller@f9020000 {
-                                phandle = <0x92>;
+                                phandle = <0x94>;
                                 compatible = "arm,gic-v3-its";
                                 status = "disabled";
                                 msi-controller;
@@ -1275,7 +1298,7 @@
                 bootph-all;
 
                 imux: interrupt-multiplex {
-                        phandle = <0x88>;
+                        phandle = <0x8a>;
                         compatible = "interrupt-multiplex";
                         #address-cells = <0x0>;
                         #interrupt-cells = <0x3>;
@@ -1595,7 +1618,7 @@
                         xlnx,enet-clk-freq-hz = <0x773545d>;
                         xlnx,enet-slcr-100mbps-div0 = <0xa>;
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_ethernet_0";
-                        phy-handle = <0x8c>;
+                        phy-handle = <0x8e>;
 
                         mdio: mdio {
                                 phandle = <0xbc>;
@@ -1603,8 +1626,7 @@
                                 #size-cells = <0x0>;
 
                                 phy0: ethernet-phy@1 {
-                                        phandle = <0x8c>;
-                                        #phy-cells = <0x1>;
+                                        phandle = <0x8e>;
                                         reg = <0x1>;
                                         compatible = "ethernet-phy-id2000.a231";
                                         ti,rx-internal-delay = <0x8>;
@@ -1711,24 +1733,6 @@
                         xlnx,ip-name = "psv_i2c";
                         xlnx,iic-board-interface = "custom";
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_i2c_1";
-                };
-
-                i2c2: i2c@f1000000 {
-                        phandle = <0x26>;
-                        compatible = "cdns,i2c-r1p14";
-                        status = "okay";
-                        reg = <0x0 0xf1000000 0x0 0x1000>;
-                        interrupts = <0x0 0x7b 0x4>;
-                        interrupt-parent = <&imux>;
-                        clock-frequency = <0x186a0>;
-                        #address-cells = <0x1>;
-                        #size-cells = <0x0>;
-                        clocks = <&versal_clk 0x3e>;
-                        power-domains = <&versal_firmware 0x1822402d>;
-                        xlnx,clock-freq = <0x5f5dd19>;
-                        xlnx,i2c-clk-freq-hz = <0x5f5dd19>;
-                        xlnx,ip-name = "psv_pmc_i2c";
-                        xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_i2c_0";
 
                         tcal6408_pcie: gpio@20 {
                                 phandle = <0xbe>;
@@ -1770,6 +1774,24 @@
                                         };
                                 };
                         };
+                };
+
+                i2c2: i2c@f1000000 {
+                        phandle = <0x26>;
+                        compatible = "cdns,i2c-r1p14";
+                        status = "okay";
+                        reg = <0x0 0xf1000000 0x0 0x1000>;
+                        interrupts = <0x0 0x7b 0x4>;
+                        interrupt-parent = <&imux>;
+                        clock-frequency = <0x186a0>;
+                        #address-cells = <0x1>;
+                        #size-cells = <0x0>;
+                        clocks = <&versal_clk 0x3e>;
+                        power-domains = <&versal_firmware 0x1822402d>;
+                        xlnx,clock-freq = <0x5f5dd19>;
+                        xlnx,i2c-clk-freq-hz = <0x5f5dd19>;
+                        xlnx,ip-name = "psv_pmc_i2c";
+                        xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_i2c_0";
                 };
 
                 mc0: memory-controller@f6150000 {
@@ -2066,39 +2088,50 @@
                         #io-channel-cells = <0x1>;
                         reg = <0x0 0xf1270000 0x0 0x4000>;
                         interrupts = <0x0 0x90 0x4>;
-                        xlnx,numchannels = [00];
+                        xlnx,numchannels = [09];
                         #address-cells = <0x2>;
                         #size-cells = <0x2>;
                         xlnx,nodeid = <0x18224055>;
                         xlnx,sat-63-desc = "PS , FPD , satellite";
                         xlnx,sat-34-y = <0x1daf>;
-                        xlnx,sat-17-x = <0x70b6>;
                         xlnx,sat-1-desc = "PMC , system , ADC";
+                        xlnx,sat-17-x = <0x70b6>;
                         xlnx,sat-9-x = <0x5fd5>;
-                        xlnx,sat-17-y = <0x3332>;
-                        xlnx,sat-19-desc = "Clocking , column , satellite";
                         xlnx,sat-20-desc = "Clocking , column , satellite";
+                        xlnx,sat-19-desc = "Clocking , column , satellite";
+                        xlnx,sat-17-y = <0x3332>;
                         xlnx,sat-9-y = <0x11bc>;
                         xlnx,sat-38-x = <0xac3>;
                         xlnx,sat-38-y = <0x4554>;
                         xlnx,sat-32-desc = "X5IO , Satellite";
                         xlnx,sat-22-x = <0x70b6>;
-                        xlnx,ip-name = "psv_pmc_sysmon";
+                        xlnx,meas-0-root-id = <0x0>;
+                        xlnx,meas-7-slr-number = <0x0>;
                         xlnx,sat-22-y = <0x1586>;
+                        xlnx,meas-1-root-id = <0x2>;
+                        xlnx,ip-name = "psv_pmc_sysmon";
                         xlnx,sat-16-desc = "Clocking , column , satellite";
+                        xlnx,meas-2-root-id = <0x6>;
+                        xlnx,meas-2-slr-number = <0x0>;
+                        xlnx,meas-3-root-id = <0x7>;
                         xlnx,sat-9-desc = "VNOC , satellite";
                         xlnx,sat-26-x = <0x447e>;
+                        xlnx,meas-4-root-id = <0x1>;
                         xlnx,sat-28-desc = "VNOC , satellite";
                         xlnx,sat-26-y = <0x94d>;
+                        xlnx,meas-5-root-id = <0x3>;
                         xlnx,sat-10-x = <0x5fd5>;
                         xlnx,sat-64-x = <0x14f>;
                         xlnx,sat-2-x = <0x14f>;
+                        xlnx,meas-6-root-id = <0x4>;
                         xlnx,sat-10-y = <0x1daf>;
                         xlnx,sat-64-y = <0xeea>;
                         xlnx,sat-2-y = <0xeea>;
+                        xlnx,meas-7-root-id = <0x5>;
                         xlnx,sat-13-desc = "VNOC , satellite";
                         xlnx,sat-41-desc = "Clocking , column , satellite";
                         xlnx,sat-31-x = <0x32bf>;
+                        xlnx,meas-8-root-id = <0x8>;
                         xlnx,sat-6-desc = "VNOC , satellite";
                         xlnx,sat-31-y = <0x418a>;
                         xlnx,sat-14-x = <0x70b6>;
@@ -2113,12 +2146,14 @@
                         xlnx,sat-18-x = <0x70b6>;
                         xlnx,sat-3-desc = "X5IO , Satellite";
                         xlnx,sat-18-y = <0x2d6d>;
+                        xlnx,meas-5-slr-number = <0x0>;
                         xlnx,sat-22-desc = "Clocking , column , satellite";
                         xlnx,sat-40-x = <0xac3>;
                         xlnx,sat-39-x = <0xac3>;
                         xlnx,sat-40-y = <0x3961>;
                         xlnx,sat-39-y = <0x3f26>;
                         xlnx,sat-23-x = <0x70b6>;
+                        xlnx,meas-0-slr-number = <0x0>;
                         xlnx,sat-34-desc = "VNOC , satellite";
                         xlnx,sat-23-y = <0xf58>;
                         xlnx,sat-18-desc = "Clocking , column , satellite";
@@ -2131,6 +2166,7 @@
                         xlnx,sat-3-y = <0x94d>;
                         status = "okay";
                         xlnx,sat-32-x = <0x29c4>;
+                        xlnx,meas-8-slr-number = <0x0>;
                         xlnx,sat-15-desc = "Clocking , column , satellite";
                         xlnx,sat-32-y = <0x94d>;
                         xlnx,sat-15-x = <0x70b6>;
@@ -2140,15 +2176,16 @@
                         xlnx,sat-15-y = <0x3f26>;
                         xlnx,sat-7-y = <0x3596>;
                         xlnx,sat-27-desc = "VNOC , satellite";
+                        xlnx,meas-3-slr-number = <0x0>;
                         xlnx,sat-36-x = <0x1cad>;
                         xlnx,sat-36-y = <0x3596>;
-                        xlnx,sat-12-desc = "VNOC , satellite";
-                        xlnx,sat-19-x = <0x70b6>;
                         xlnx,sat-20-x = <0x70b6>;
+                        xlnx,sat-19-x = <0x70b6>;
+                        xlnx,sat-12-desc = "VNOC , satellite";
                         xlnx,sat-40-desc = "Clocking , column , satellite";
                         xlnx,sat-39-desc = "Clocking , column , satellite";
-                        xlnx,sat-19-y = <0x273f>;
                         xlnx,sat-20-y = <0x217a>;
+                        xlnx,sat-19-y = <0x273f>;
                         xlnx,sat-5-desc = "VNOC , satellite";
                         xlnx,sat-41-x = <0xac3>;
                         xlnx,sat-24-desc = "X5IO , Satellite";
@@ -2161,35 +2198,47 @@
                         xlnx,sat-28-x = <0x32bf>;
                         xlnx,sat-21-desc = "Clocking , column , satellite";
                         xlnx,sat-28-y = <0x1daf>;
+                        xlnx,meas-6-slr-number = <0x0>;
                         xlnx,sat-12-x = <0x5fd5>;
                         xlnx,sat-4-x = <0x4957>;
                         xlnx,sat-12-y = <0x3596>;
                         xlnx,sat-4-y = <0x11bc>;
                         xlnx,sat-33-desc = "VNOC , satellite";
                         xlnx,sat-33-x = <0x1cad>;
+                        xlnx,meas-1-slr-number = <0x0>;
                         xlnx,sat-33-y = <0x11bc>;
-                        xlnx,sat-16-x = <0x70b6>;
                         xlnx,sat-17-desc = "Clocking , column , satellite";
+                        xlnx,sat-16-x = <0x70b6>;
                         xlnx,sat-8-x = <0x4957>;
                         xlnx,sat-16-y = <0x3961>;
                         xlnx,sat-8-y = <0x418a>;
+                        xlnx,meas-0 = "VCCAUX";
                         xlnx,sat-37-x = <0x1cad>;
                         xlnx,sat-30-desc = "VNOC , satellite";
                         xlnx,sat-29-desc = "VNOC , satellite";
+                        xlnx,meas-1 = "VCCINT";
                         xlnx,sat-37-y = <0x418a>;
                         xlnx,sat-21-x = <0x70b6>;
-                        xlnx,sat-14-desc = "Clocking , column , satellite";
+                        xlnx,meas-2 = "VCC_RAM";
                         xlnx,sat-21-y = <0x1b4b>;
+                        xlnx,meas-3 = "VCC_SOC";
+                        xlnx,sat-14-desc = "Clocking , column , satellite";
                         xlnx,sat-42-desc = "CPM6 , Satellite";
+                        xlnx,meas-4 = "VCCAUX_PMC";
                         xlnx,sat-7-desc = "VNOC , satellite";
                         xlnx,sat-42-x = <0xa12>;
+                        xlnx,meas-5 = "VCC_PMC";
                         xlnx,sat-42-y = <0x18df>;
                         xlnx,sat-26-desc = "X5IO , Satellite";
                         xlnx,sat-25-x = <0x5f39>;
+                        xlnx,meas-6 = "VCC_PSFP";
                         xlnx,sat-25-y = <0x94d>;
+                        xlnx,meas-7 = "VCC_PSLP";
                         xlnx,sat-63-x = <0x14f>;
-                        xlnx,sat-11-desc = "VNOC , satellite";
                         xlnx,sat-1-x = <0x14f>;
+                        xlnx,meas-4-slr-number = <0x0>;
+                        xlnx,meas-8 = "VP_VN";
+                        xlnx,sat-11-desc = "VNOC , satellite";
                         xlnx,sat-63-y = <0xeea>;
                         xlnx,sat-38-desc = "Clocking , column , satellite";
                         xlnx,sat-1-y = <0xeea>;
@@ -2198,13 +2247,58 @@
                         xlnx,sat-29-x = <0x32bf>;
                         xlnx,sat-30-y = <0x3596>;
                         xlnx,sat-29-y = <0x29a3>;
-                        xlnx,sat-13-x = <0x5fd5>;
                         xlnx,sat-23-desc = "Clocking , column , satellite";
+                        xlnx,sat-13-x = <0x5fd5>;
                         xlnx,sat-5-x = <0x4957>;
                         xlnx,sat-13-y = <0x418a>;
                         xlnx,sat-5-y = <0x1daf>;
                         xlnx,sat-35-desc = "VNOC , satellite";
                         xlnx,sat-34-x = <0x1cad>;
+
+                        supply@0 {
+                                reg = <0x0>;
+                                xlnx,name = "vccaux";
+                        };
+
+                        supply@2 {
+                                reg = <0x2>;
+                                xlnx,name = "vccint";
+                        };
+
+                        supply@6 {
+                                reg = <0x6>;
+                                xlnx,name = "vcc_ram";
+                        };
+
+                        supply@7 {
+                                reg = <0x7>;
+                                xlnx,name = "vcc_soc";
+                        };
+
+                        supply@1 {
+                                reg = <0x1>;
+                                xlnx,name = "vccaux_pmc";
+                        };
+
+                        supply@3 {
+                                reg = <0x3>;
+                                xlnx,name = "vcc_pmc";
+                        };
+
+                        supply@4 {
+                                reg = <0x4>;
+                                xlnx,name = "vcc_psfp";
+                        };
+
+                        supply@5 {
+                                reg = <0x5>;
+                                xlnx,name = "vcc_pslp";
+                        };
+
+                        supply@8 {
+                                reg = <0x8>;
+                                xlnx,name = "vp_vn";
+                        };
                 };
 
                 sysmon1: sysmon@109270000 {
@@ -2400,44 +2494,43 @@
                         bus-range = <0x0 0xff>;
                         ranges = <0x2000000 0x0 0xe0010000 0x0 0xe0010000 0x0 0x10000000 0x43000000 0x80 0x0 0x80 0x0 0x0 0x80000000>;
                         msi-map = <0x0 &gic_its 0x0 0x10000>;
-                        reg = <0x6 0x0 0x0 0x1000000 0x0 0xfca10000 0x0 0x1000 0x0 0xfca00000 0x0 0x10000>;
-                        reg-names = "cfg", "cpm_slcr", "cpm_crx";
+                        reg = <0x6 0x0 0x0 0x10000000 0x0 0xfca10000 0x0 0x1000>;
+                        reg-names = "cpm_slcr", "cfg";
+                        resets = <&versal_reset 0xc410054>;
 
                         pcie_intc_0: interrupt-controller {
-                                phandle = <0x91>;
+                                phandle = <0x93>;
                                 #address-cells = <0x0>;
                                 #interrupt-cells = <0x1>;
                                 interrupt-controller;
                         };
                 };
 
-                cpm5_pcie: pcie@fcdd0000 {
+                cpm6_pcie: pcie@fcdd0000 {
                         phandle = <0xd2>;
                         device_type = "pci";
                         #address-cells = <0x3>;
                         #interrupt-cells = <0x1>;
                         #size-cells = <0x2>;
-                        compatible = "xlnx,versal-cpm5-host";
+                        compatible = "amd,versal2-cpm6-host";
                         status = "disabled";
-                        interrupt-map = <0x0 0x0 0x0 0x1 &pcie_intc_2 0x0>,
-                         <0x0 0x0 0x0 0x2 &pcie_intc_2 0x1>,
-                         <0x0 0x0 0x0 0x3 &pcie_intc_2 0x2>,
-                         <0x0 0x0 0x0 0x4 &pcie_intc_2 0x3>;
+                        interrupt-map = <0x0 0x0 0x0 0x1 &pcie_intc_3 0x0>,
+                         <0x0 0x0 0x0 0x2 &pcie_intc_3 0x1>,
+                         <0x0 0x0 0x0 0x3 &pcie_intc_3 0x2>,
+                         <0x0 0x0 0x0 0x4 &pcie_intc_3 0x3>;
                         interrupt-map-mask = <0x0 0x0 0x0 0x7>;
-                        interrupt-names = "misc";
                         interrupts = <0x0 0x48 0x4>;
-                        xlnx,csr-slcr = <0xfce20000>;
+                        interrupt-parent = <&imux>;
                         xlnx,num-of-bars = <0x2>;
                         xlnx,port-type = <0x1>;
-                        interrupt-parent = <&imux>;
-                        bus-range = <0x0 0xff>;
-                        ranges = <0x2000000 0x0 0xe0000000 0x0 0xe0000000 0x0 0x10000000 0x43000000 0x80 0x0 0x80 0x0 0x0 0x80000000>;
+                        xlnx,csr-slcr = <0xfc000000>;
+                        ranges = <0x2000000 0x0 0xe0000000 0x0 0xe0000000 0x0 0x8000000 0x43000000 0x80 0x0 0x80 0x0 0x20 0x0>;
                         msi-map = <0x0 &gic_its 0x0 0x10000>;
-                        reg = <0x6 0x0 0x0 0x1000000 0x0 0xfcdd0000 0x0 0x1000 0x0 0xfce20000 0x0 0x10000 0x0 0xfcdc0000 0x0 0x10000>;
-                        reg-names = "cfg", "cpm_slcr", "cpm_csr", "cpm_crx";
+                        reg = <0x6 0x100000 0x0 0xff00000 0x0 0xfcdd0000 0x0 0x1000 0x6 0x0 0x0 0x100000 0x0 0xfc280000 0x0 0x4000 0x0 0xfc840000 0x0 0x1000>;
+                        reg-names = "config", "slcr", "dbi", "atu", "intr";
 
-                        pcie_intc_2: interrupt-controller {
-                                phandle = <0x93>;
+                        pcie_intc_3: interrupt-controller {
+                                phandle = <0x95>;
                                 #address-cells = <0x0>;
                                 #interrupt-cells = <0x1>;
                                 interrupt-controller;
@@ -2450,7 +2543,7 @@
                         status = "disabled";
                         reg = <0x0 0xfd4d0000 0x0 0x10000>;
                         interrupt-names = "wdt", "wwdt_reset_pending", "gwdt", "gwdt_reset_pending";
-                        interrupts = <0x0 0x64 0x1 0x0 0x6d 0x1 0x0 0x6c 0x1 0x0 0x6e 0x1>;
+                        interrupts = <0x0 0x64 0x1 0x0 0x6d 0x1 0x0 0x6c 0x4 0x0 0x6e 0x4>;
                         interrupt-parent = <&imux>;
                         timeout-sec = <0x1e>;
                         clocks = <&versal_clk 0x4c>;
@@ -2493,7 +2586,7 @@
                                         reg = <0x1>;
 
                                         fpd_funnel_in_port1: endpoint {
-                                                phandle = <0x9f>;
+                                                phandle = <0xa1>;
                                                 remote-endpoint = <&apu_etf_out_port>;
                                         };
                                 };
@@ -2504,7 +2597,7 @@
                                 port {
 
                                         fpd_funnel_out_port: endpoint {
-                                                phandle = <0x96>;
+                                                phandle = <0x98>;
                                                 remote-endpoint = <&fpd_etf_in_port>;
                                         };
                                 };
@@ -2524,7 +2617,7 @@
                                 port {
 
                                         fpd_etf_in_port: endpoint {
-                                                phandle = <0x95>;
+                                                phandle = <0x97>;
                                                 remote-endpoint = <&fpd_funnel_out_port>;
                                         };
                                 };
@@ -2535,7 +2628,7 @@
                                 port {
 
                                         fpd_etf_out_port: endpoint {
-                                                phandle = <0x98>;
+                                                phandle = <0x9a>;
                                                 remote-endpoint = <&replicator_in_port>;
                                         };
                                 };
@@ -2555,7 +2648,7 @@
                                 port {
 
                                         replicator_in_port: endpoint {
-                                                phandle = <0x97>;
+                                                phandle = <0x99>;
                                                 remote-endpoint = <&fpd_etf_out_port>;
                                         };
                                 };
@@ -2569,7 +2662,7 @@
                                         reg = <0x0>;
 
                                         replicator_out_port0: endpoint {
-                                                phandle = <0x9a>;
+                                                phandle = <0x9c>;
                                                 remote-endpoint = <&etr_in_port>;
                                         };
                                 };
@@ -2589,7 +2682,7 @@
                                 port {
 
                                         etr_in_port: endpoint {
-                                                phandle = <0x99>;
+                                                phandle = <0x9b>;
                                                 remote-endpoint = <&replicator_out_port0>;
                                         };
                                 };
@@ -2612,7 +2705,7 @@
                                         reg = <0x0>;
 
                                         funnel_in_port0: endpoint {
-                                                phandle = <0xa1>;
+                                                phandle = <0xa3>;
                                                 remote-endpoint = <&etm0_out_port>;
                                         };
                                 };
@@ -2621,7 +2714,7 @@
                                         reg = <0x1>;
 
                                         funnel_in_port1: endpoint {
-                                                phandle = <0xa3>;
+                                                phandle = <0xa5>;
                                                 remote-endpoint = <&etm1_out_port>;
                                         };
                                 };
@@ -2632,7 +2725,7 @@
                                 port {
 
                                         funnel_out_port: endpoint {
-                                                phandle = <0x9e>;
+                                                phandle = <0xa0>;
                                                 remote-endpoint = <&etf_in_port>;
                                         };
                                 };
@@ -2652,7 +2745,7 @@
                                 port {
 
                                         etf_in_port: endpoint {
-                                                phandle = <0x9d>;
+                                                phandle = <0x9f>;
                                                 remote-endpoint = <&funnel_out_port>;
                                         };
                                 };
@@ -2663,7 +2756,7 @@
                                 port {
 
                                         apu_etf_out_port: endpoint {
-                                                phandle = <0x94>;
+                                                phandle = <0x96>;
                                                 remote-endpoint = <&fpd_funnel_in_port1>;
                                         };
                                 };
@@ -2694,7 +2787,7 @@
                                 port {
 
                                         etm0_out_port: endpoint {
-                                                phandle = <0x9b>;
+                                                phandle = <0x9d>;
                                                 remote-endpoint = <&funnel_in_port0>;
                                         };
                                 };
@@ -2725,7 +2818,7 @@
                                 port {
 
                                         etm1_out_port: endpoint {
-                                                phandle = <0x9c>;
+                                                phandle = <0x9e>;
                                                 remote-endpoint = <&funnel_in_port1>;
                                         };
                                 };
@@ -3693,7 +3786,7 @@
                 };
 
                 ipi2: mailbox@ff350000 {
-                        phandle = <0x86>;
+                        phandle = <0x87>;
                         status = "okay";
                         compatible = "xlnx,versal-ipi-mailbox";
                         interrupt-parent = <&imux>;
@@ -4485,7 +4578,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_aes: ps_wizard_0_pmcps_0_psv_pmc_aes@f11e0000 {
+                ps_wizard_0_pmcps_0_psv_pmc_aes: ps-wizard-0-pmcps-0-psv-pmc-aes@f11e0000 {
                         phandle = <0x2d>;
                         compatible = "xlnx,psv-pmc-aes-11.0";
                         status = "okay";
@@ -4494,7 +4587,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_aes";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl: ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl@f11f0000 {
+                ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl: ps-wizard-0-pmcps-0-psv-pmc-bbram-ctrl@f11f0000 {
                         phandle = <0x2e>;
                         compatible = "xlnx,psv-pmc-bbram-ctrl-11.0";
                         status = "okay";
@@ -4503,7 +4596,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl";
                 };
 
-                ps_wizard_0_pmcps_0_psv_cpm6: ps_wizard_0_pmcps_0_psv_cpm6@fc000000 {
+                ps_wizard_0_pmcps_0_psv_cpm6: ps-wizard-0-pmcps-0-psv-cpm6@0 {
                         phandle = <0x40>;
                         compatible = "xlnx,psv-cpm6-11.0";
                         status = "okay";
@@ -4512,7 +4605,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_cpm6";
                 };
 
-                ps_wizard_0_pmcps_0_psv_crf_0: ps_wizard_0_pmcps_0_psv_crf_0@fd1a0000 {
+                ps_wizard_0_pmcps_0_psv_crf_0: ps-wizard-0-pmcps-0-psv-crf-0@fd1a0000 {
                         phandle = <0x42>;
                         compatible = "xlnx,psv-crf-11.0";
                         status = "okay";
@@ -4521,7 +4614,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_crf_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_crl_0: ps_wizard_0_pmcps_0_psv_crl_0@ff5e0000 {
+                ps_wizard_0_pmcps_0_psv_crl_0: ps-wizard-0-pmcps-0-psv-crl-0@ff5e0000 {
                         phandle = <0x5e>;
                         compatible = "xlnx,psv-crl-11.0";
                         status = "okay";
@@ -4530,7 +4623,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_crl_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_crp_0: ps_wizard_0_pmcps_0_psv_crp_0@f1260000 {
+                ps_wizard_0_pmcps_0_psv_crp_0: ps-wizard-0-pmcps-0-psv-crp-0@f1260000 {
                         phandle = <0x35>;
                         compatible = "xlnx,psv-crp-11.0";
                         status = "okay";
@@ -4539,7 +4632,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_crp_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a720_cti: ps_wizard_0_pmcps_0_psv_coresight_a720_cti@f0d10000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a720_cti: ps-wizard-0-pmcps-0-psv-coresight-a720-cti@f0d10000 {
                         phandle = <0x16>;
                         compatible = "xlnx,psv-coresight-a720-cti-11.0";
                         status = "okay";
@@ -4548,7 +4641,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a720_cti";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a720_dbg: ps_wizard_0_pmcps_0_psv_coresight_a720_dbg@f0d00000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a720_dbg: ps-wizard-0-pmcps-0-psv-coresight-a720-dbg@f0d00000 {
                         phandle = <0x15>;
                         compatible = "xlnx,psv-coresight-a720-dbg-11.0";
                         status = "okay";
@@ -4557,7 +4650,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a720_dbg";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a720_etm: ps_wizard_0_pmcps_0_psv_coresight_a720_etm@f0d30000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a720_etm: ps-wizard-0-pmcps-0-psv-coresight-a720-etm@f0d30000 {
                         phandle = <0x18>;
                         compatible = "xlnx,psv-coresight-a720-etm-11.0";
                         status = "okay";
@@ -4566,7 +4659,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a720_etm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a720_pmu: ps_wizard_0_pmcps_0_psv_coresight_a720_pmu@f0d20000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a720_pmu: ps-wizard-0-pmcps-0-psv-coresight-a720-pmu@f0d20000 {
                         phandle = <0x17>;
                         compatible = "xlnx,psv-coresight-a720-pmu-11.0";
                         status = "okay";
@@ -4575,7 +4668,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a720_pmu";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a721_cti: ps_wizard_0_pmcps_0_psv_coresight_a721_cti@f0d50000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a721_cti: ps-wizard-0-pmcps-0-psv-coresight-a721-cti@f0d50000 {
                         phandle = <0x1a>;
                         compatible = "xlnx,psv-coresight-a721-cti-11.0";
                         status = "okay";
@@ -4584,7 +4677,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a721_cti";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a721_dbg: ps_wizard_0_pmcps_0_psv_coresight_a721_dbg@f0d40000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a721_dbg: ps-wizard-0-pmcps-0-psv-coresight-a721-dbg@f0d40000 {
                         phandle = <0x19>;
                         compatible = "xlnx,psv-coresight-a721-dbg-11.0";
                         status = "okay";
@@ -4593,7 +4686,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a721_dbg";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a721_etm: ps_wizard_0_pmcps_0_psv_coresight_a721_etm@f0d70000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a721_etm: ps-wizard-0-pmcps-0-psv-coresight-a721-etm@f0d70000 {
                         phandle = <0x1c>;
                         compatible = "xlnx,psv-coresight-a721-etm-11.0";
                         status = "okay";
@@ -4602,7 +4695,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a721_etm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_a721_pmu: ps_wizard_0_pmcps_0_psv_coresight_a721_pmu@f0d60000 {
+                ps_wizard_0_pmcps_0_psv_coresight_a721_pmu: ps-wizard-0-pmcps-0-psv-coresight-a721-pmu@f0d60000 {
                         phandle = <0x1b>;
                         compatible = "xlnx,psv-coresight-a721-pmu-11.0";
                         status = "okay";
@@ -4611,7 +4704,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_a721_pmu";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_apu_cti: ps_wizard_0_pmcps_0_psv_coresight_apu_cti@f0ca0000 {
+                ps_wizard_0_pmcps_0_psv_coresight_apu_cti: ps-wizard-0-pmcps-0-psv-coresight-apu-cti@f0ca0000 {
                         phandle = <0x14>;
                         compatible = "xlnx,psv-coresight-apu-cti-11.0";
                         status = "okay";
@@ -4620,7 +4713,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_apu_cti";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_apu_ela: ps_wizard_0_pmcps_0_psv_coresight_apu_ela@f0c60000 {
+                ps_wizard_0_pmcps_0_psv_coresight_apu_ela: ps-wizard-0-pmcps-0-psv-coresight-apu-ela@f0c60000 {
                         phandle = <0x13>;
                         compatible = "xlnx,psv-coresight-apu-ela-11.0";
                         status = "okay";
@@ -4629,7 +4722,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_apu_ela";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_apu_etf: ps_wizard_0_pmcps_0_psv_coresight_apu_etf@f0c30000 {
+                ps_wizard_0_pmcps_0_psv_coresight_apu_etf: ps-wizard-0-pmcps-0-psv-coresight-apu-etf@f0c30000 {
                         phandle = <0x12>;
                         compatible = "xlnx,psv-coresight-apu-etf-11.0";
                         status = "okay";
@@ -4638,7 +4731,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_apu_etf";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_apu_fun: ps_wizard_0_pmcps_0_psv_coresight_apu_fun@f0c20000 {
+                ps_wizard_0_pmcps_0_psv_coresight_apu_fun: ps-wizard-0-pmcps-0-psv-coresight-apu-fun@f0c20000 {
                         phandle = <0x11>;
                         compatible = "xlnx,psv-coresight-apu-fun-11.0";
                         status = "okay";
@@ -4647,7 +4740,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_apu_fun";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_atm: ps_wizard_0_pmcps_0_psv_coresight_cpm_atm@f0f80000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_atm: ps-wizard-0-pmcps-0-psv-coresight-cpm-atm@f0f80000 {
                         phandle = <0x23>;
                         compatible = "xlnx,psv-coresight-cpm-atm-11.0";
                         status = "okay";
@@ -4656,7 +4749,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_atm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a: ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a@f0fa0000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a: ps-wizard-0-pmcps-0-psv-coresight-cpm-cti2a@f0fa0000 {
                         phandle = <0x24>;
                         compatible = "xlnx,psv-coresight-cpm-cti2a-11.0";
                         status = "okay";
@@ -4665,7 +4758,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d: ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d@f0fd0000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d: ps-wizard-0-pmcps-0-psv-coresight-cpm-cti2d@f0fd0000 {
                         phandle = <0x25>;
                         compatible = "xlnx,psv-coresight-cpm-cti2d-11.0";
                         status = "okay";
@@ -4674,7 +4767,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a: ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a@f0f40000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a: ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2a@f0f40000 {
                         phandle = <0x1f>;
                         compatible = "xlnx,psv-coresight-cpm-ela2a-11.0";
                         status = "okay";
@@ -4683,7 +4776,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b: ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b@f0f50000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b: ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2b@f0f50000 {
                         phandle = <0x20>;
                         compatible = "xlnx,psv-coresight-cpm-ela2b-11.0";
                         status = "okay";
@@ -4692,7 +4785,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c: ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c@f0f60000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c: ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2c@f0f60000 {
                         phandle = <0x21>;
                         compatible = "xlnx,psv-coresight-cpm-ela2c-11.0";
                         status = "okay";
@@ -4701,7 +4794,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d: ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d@f0f70000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d: ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2d@f0f70000 {
                         phandle = <0x22>;
                         compatible = "xlnx,psv-coresight-cpm-ela2d-11.0";
                         status = "okay";
@@ -4710,7 +4803,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_fun: ps_wizard_0_pmcps_0_psv_coresight_cpm_fun@f0f20000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_fun: ps-wizard-0-pmcps-0-psv-coresight-cpm-fun@f0f20000 {
                         phandle = <0x1e>;
                         compatible = "xlnx,psv-coresight-cpm-fun-11.0";
                         status = "okay";
@@ -4719,7 +4812,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_fun";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_rom: ps_wizard_0_pmcps_0_psv_coresight_cpm_rom@f0f00000 {
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_rom: ps-wizard-0-pmcps-0-psv-coresight-cpm-rom@f0f00000 {
                         phandle = <0x1d>;
                         compatible = "xlnx,psv-coresight-cpm-rom-11.0";
                         status = "okay";
@@ -4728,7 +4821,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_cpm_rom";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_fpd_atm: ps_wizard_0_pmcps_0_psv_coresight_fpd_atm@f0b80000 {
+                ps_wizard_0_pmcps_0_psv_coresight_fpd_atm: ps-wizard-0-pmcps-0-psv-coresight-fpd-atm@f0b80000 {
                         phandle = <0x10>;
                         compatible = "xlnx,psv-coresight-fpd-atm-11.0";
                         status = "okay";
@@ -4737,7 +4830,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_fpd_atm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_fpd_stm: ps_wizard_0_pmcps_0_psv_coresight_fpd_stm@f0b70000 {
+                ps_wizard_0_pmcps_0_psv_coresight_fpd_stm: ps-wizard-0-pmcps-0-psv-coresight-fpd-stm@f0b70000 {
                         phandle = <0xf>;
                         compatible = "xlnx,psv-coresight-fpd-stm-11.0";
                         status = "okay";
@@ -4746,7 +4839,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_fpd_stm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_coresight_lpd_atm: ps_wizard_0_pmcps_0_psv_coresight_lpd_atm@f0980000 {
+                ps_wizard_0_pmcps_0_psv_coresight_lpd_atm: ps-wizard-0-pmcps-0-psv-coresight-lpd-atm@f0980000 {
                         phandle = <0xe>;
                         compatible = "xlnx,psv-coresight-lpd-atm-11.0";
                         status = "okay";
@@ -4755,7 +4848,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_coresight_lpd_atm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_dbi0: ps_wizard_0_pmcps_0_psv_dbi0@0 {
+                ps_wizard_0_pmcps_0_psv_dbi0: ps-wizard-0-pmcps-0-psv-dbi0@0 {
                         phandle = <0x144>;
                         compatible = "xlnx,psv-dbi-11.0";
                         status = "okay";
@@ -4764,7 +4857,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_dbi0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_dbi1: ps_wizard_0_pmcps_0_psv_dbi1@0 {
+                ps_wizard_0_pmcps_0_psv_dbi1: ps-wizard-0-pmcps-0-psv-dbi1@0 {
                         phandle = <0x145>;
                         compatible = "xlnx,psv-dbi-11.0";
                         status = "okay";
@@ -4773,7 +4866,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_dbi1";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_rsa: ps_wizard_0_pmcps_0_psv_pmc_rsa@f1200000 {
+                ps_wizard_0_pmcps_0_psv_pmc_rsa: ps-wizard-0-pmcps-0-psv-pmc-rsa@f1200000 {
                         phandle = <0x2f>;
                         compatible = "xlnx,psv-pmc-rsa-11.0";
                         status = "okay";
@@ -4782,7 +4875,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_rsa";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_efuse_cache: ps_wizard_0_pmcps_0_psv_pmc_efuse_cache@f1250000 {
+                ps_wizard_0_pmcps_0_psv_pmc_efuse_cache: ps-wizard-0-pmcps-0-psv-pmc-efuse-cache@f1250000 {
                         phandle = <0x34>;
                         compatible = "xlnx,psv-pmc-efuse-cache-11.0";
                         status = "okay";
@@ -4791,7 +4884,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_efuse_cache";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl: ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl@f1240000 {
+                ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl: ps-wizard-0-pmcps-0-psv-pmc-efuse-ctrl@f1240000 {
                         phandle = <0x33>;
                         compatible = "xlnx,psv-pmc-efuse-ctrl-11.0";
                         status = "okay";
@@ -4800,7 +4893,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_afi_0: ps_wizard_0_pmcps_0_psv_fpd_afi_0@fd360000 {
+                ps_wizard_0_pmcps_0_psv_fpd_afi_0: ps-wizard-0-pmcps-0-psv-fpd-afi-0@fd360000 {
                         phandle = <0x43>;
                         compatible = "xlnx,psv-fpd-afi-11.0";
                         status = "okay";
@@ -4809,7 +4902,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_afi_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_afi_2: ps_wizard_0_pmcps_0_psv_fpd_afi_2@fd380000 {
+                ps_wizard_0_pmcps_0_psv_fpd_afi_2: ps-wizard-0-pmcps-0-psv-fpd-afi-2@fd380000 {
                         phandle = <0x44>;
                         compatible = "xlnx,psv-fpd-afi-11.0";
                         status = "okay";
@@ -4818,7 +4911,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_afi_2";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0: ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0@a4000000 {
+                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0: ps-wizard-0-pmcps-0-psv-fpd-afi-mem-0@a4000000 {
                         phandle = <0x146>;
                         compatible = "xlnx,psv-fpd-afi-mem-11.0";
                         status = "okay";
@@ -4827,7 +4920,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2: ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2@b0000000 {
+                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2: ps-wizard-0-pmcps-0-psv-fpd-afi-mem-2@b0000000 {
                         phandle = <0x147>;
                         compatible = "xlnx,psv-fpd-afi-mem-11.0";
                         status = "okay";
@@ -4836,7 +4929,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2";
                 };
 
-                ps_wizard_0_pmcps_0_psv_apu_0: ps_wizard_0_pmcps_0_psv_apu_0@fd5c0000 {
+                ps_wizard_0_pmcps_0_psv_apu_0: ps-wizard-0-pmcps-0-psv-apu-0@fd5c0000 {
                         phandle = <0x46>;
                         compatible = "xlnx,psv-apu-11.0";
                         status = "okay";
@@ -4845,7 +4938,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_apu_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_cci_0: ps_wizard_0_pmcps_0_psv_fpd_cci_0@fd5e0000 {
+                ps_wizard_0_pmcps_0_psv_fpd_cci_0: ps-wizard-0-pmcps-0-psv-fpd-cci-0@fd5e0000 {
                         phandle = <0x47>;
                         compatible = "xlnx,psv-fpd-cci-11.0";
                         status = "okay";
@@ -4854,7 +4947,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_cci_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_gpv_0: ps_wizard_0_pmcps_0_psv_fpd_gpv_0@fd700000 {
+                ps_wizard_0_pmcps_0_psv_fpd_gpv_0: ps-wizard-0-pmcps-0-psv-fpd-gpv-0@fd700000 {
                         phandle = <0x4b>;
                         compatible = "xlnx,psv-fpd-gpv-11.0";
                         status = "okay";
@@ -4863,7 +4956,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_gpv_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_slcr_0: ps_wizard_0_pmcps_0_psv_fpd_slcr_0@fd610000 {
+                ps_wizard_0_pmcps_0_psv_fpd_slcr_0: ps-wizard-0-pmcps-0-psv-fpd-slcr-0@fd610000 {
                         phandle = <0x49>;
                         compatible = "xlnx,psv-fpd-slcr-11.0";
                         status = "okay";
@@ -4872,7 +4965,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_slcr_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0: ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0@fd690000 {
+                ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0: ps-wizard-0-pmcps-0-psv-fpd-slcr-secure-0@fd690000 {
                         phandle = <0x4a>;
                         compatible = "xlnx,psv-fpd-slcr-secure-11.0";
                         status = "okay";
@@ -4881,7 +4974,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_fpd_smmu_0: ps_wizard_0_pmcps_0_psv_fpd_smmu_0@fd5f0000 {
+                ps_wizard_0_pmcps_0_psv_fpd_smmu_0: ps-wizard-0-pmcps-0-psv-fpd-smmu-0@fd5f0000 {
                         phandle = <0x48>;
                         compatible = "xlnx,psv-fpd-smmu-11.0";
                         status = "okay";
@@ -4890,7 +4983,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_fpd_smmu_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_scntr_0: ps_wizard_0_pmcps_0_psv_scntr_0@ff130000 {
+                ps_wizard_0_pmcps_0_psv_scntr_0: ps-wizard-0-pmcps-0-psv-scntr-0@ff130000 {
                         phandle = <0x5a>;
                         compatible = "xlnx,psv-scntr-11.0";
                         status = "okay";
@@ -4899,7 +4992,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_scntr_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_scntrs_0: ps_wizard_0_pmcps_0_psv_scntrs_0@ff140000 {
+                ps_wizard_0_pmcps_0_psv_scntrs_0: ps-wizard-0-pmcps-0-psv-scntrs-0@ff140000 {
                         phandle = <0x5b>;
                         compatible = "xlnx,psv-scntrs-11.0";
                         status = "okay";
@@ -4908,7 +5001,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_scntrs_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_ipi_buffer: ps_wizard_0_pmcps_0_psv_ipi_buffer@ff3f0000 {
+                ps_wizard_0_pmcps_0_psv_ipi_buffer: ps-wizard-0-pmcps-0-psv-ipi-buffer@ff3f0000 {
                         phandle = <0x148>;
                         compatible = "xlnx,psv-ipi-buffer-11.0";
                         status = "okay";
@@ -4917,7 +5010,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_ipi_buffer";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_afi_0: ps_wizard_0_pmcps_0_psv_lpd_afi_0@ff9b0000 {
+                ps_wizard_0_pmcps_0_psv_lpd_afi_0: ps-wizard-0-pmcps-0-psv-lpd-afi-0@ff9b0000 {
                         phandle = <0x63>;
                         compatible = "xlnx,psv-lpd-afi-11.0";
                         status = "okay";
@@ -4926,7 +5019,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_afi_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0: ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0@80000000 {
+                ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0: ps-wizard-0-pmcps-0-psv-lpd-afi-mem-0@80000000 {
                         phandle = <0x149>;
                         compatible = "xlnx,psv-lpd-afi-mem-11.0";
                         status = "okay";
@@ -4935,7 +5028,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0: ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0@ff0a0000 {
+                ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0: ps-wizard-0-pmcps-0-psv-lpd-iou-secure-slcr-0@ff0a0000 {
                         phandle = <0x53>;
                         compatible = "xlnx,psv-lpd-iou-secure-slcr-11.0";
                         status = "okay";
@@ -4944,7 +5037,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0: ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0@ff080000 {
+                ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0: ps-wizard-0-pmcps-0-psv-lpd-iou-slcr-0@ff080000 {
                         phandle = <0x52>;
                         compatible = "xlnx,psv-lpd-iou-slcr-11.0";
                         status = "okay";
@@ -4953,7 +5046,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_slcr_0: ps_wizard_0_pmcps_0_psv_lpd_slcr_0@ff410000 {
+                ps_wizard_0_pmcps_0_psv_lpd_slcr_0: ps-wizard-0-pmcps-0-psv-lpd-slcr-0@ff410000 {
                         phandle = <0x5c>;
                         compatible = "xlnx,psv-lpd-slcr-11.0";
                         status = "okay";
@@ -4962,7 +5055,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_slcr_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0: ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0@ff510000 {
+                ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0: ps-wizard-0-pmcps-0-psv-lpd-slcr-secure-0@ff510000 {
                         phandle = <0x5d>;
                         compatible = "xlnx,psv-lpd-slcr-secure-11.0";
                         status = "okay";
@@ -4971,17 +5064,18 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_ocm_ctrl: ps_wizard_0_pmcps_0_psv_ocm_ctrl@ff960000 {
+                ps_wizard_0_pmcps_0_psv_ocm_ctrl: ps-wizard-0-pmcps-0-psv-ocm-ctrl@ff960000 {
                         phandle = <0x5f>;
                         compatible = "xlnx,psv-ocm-11.0";
                         status = "okay";
                         power-domains = <&versal_firmware 0x18314007>;
                         xlnx,ip-name = "psv_ocm";
+                        xlnx,is-ecc = <0x1>;
                         reg = <0x0 0xff960000 0x0 0x10000>;
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_ocm_ctrl";
                 };
 
-                ps_wizard_0_pmcps_0_pl_cpm: ps_wizard_0_pmcps_0_pl_cpm@0 {
+                ps_wizard_0_pmcps_0_pl_cpm: ps-wizard-0-pmcps-0-pl-cpm@0 {
                         phandle = <0x14a>;
                         compatible = "xlnx,pl-cpm-11.0";
                         status = "okay";
@@ -4990,7 +5084,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_pl_cpm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_global_0: ps_wizard_0_pmcps_0_psv_pmc_global_0@f1110000 {
+                ps_wizard_0_pmcps_0_psv_pmc_global_0: ps-wizard-0-pmcps-0-psv-pmc-global-0@f1110000 {
                         phandle = <0x2a>;
                         compatible = "xlnx,psv-pmc-global-11.0";
                         xlnx,npi-err-inj = <0x0>;
@@ -5009,7 +5103,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_global_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_ram: ps_wizard_0_pmcps_0_psv_pmc_ram@f2000000 {
+                ps_wizard_0_pmcps_0_psv_pmc_ram: ps-wizard-0-pmcps-0-psv-pmc-ram@f2000000 {
                         phandle = <0x14b>;
                         compatible = "xlnx,psv-pmc-ram-11.0";
                         status = "okay";
@@ -5018,7 +5112,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_ram";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_ram_npi: ps_wizard_0_pmcps_0_psv_pmc_ram_npi@f6000000 {
+                ps_wizard_0_pmcps_0_psv_pmc_ram_npi: ps-wizard-0-pmcps-0-psv-pmc-ram-npi@f6000000 {
                         phandle = <0x3e>;
                         compatible = "xlnx,psv-pmc-ram-npi-11.0";
                         status = "okay";
@@ -5027,7 +5121,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_ram_npi";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_slave_boot: ps_wizard_0_pmcps_0_psv_pmc_slave_boot@f1220000 {
+                ps_wizard_0_pmcps_0_psv_pmc_slave_boot: ps-wizard-0-pmcps-0-psv-pmc-slave-boot@f1220000 {
                         phandle = <0x31>;
                         xlnx,device-id = <0x0>;
                         compatible = "xlnx,psv-pmc-slave-boot-11.0";
@@ -5037,7 +5131,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_slave_boot";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream: ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream@f2100000 {
+                ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream: ps-wizard-0-pmcps-0-psv-pmc-slave-boot-stream@f2100000 {
                         phandle = <0x3d>;
                         xlnx,device-id = <0x0>;
                         compatible = "xlnx,psv-pmc-slave-boot-stream-11.0";
@@ -5047,7 +5141,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0: ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0@f0083000 {
+                ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0: ps-wizard-0-pmcps-0-psv-pmc-tmr-inject-0@f0083000 {
                         phandle = <0x14c>;
                         compatible = "xlnx,tmr-inject-11.0", "xlnx,tmr-inject-1.0";
                         xlnx,cpu-id = <0x1>;
@@ -5063,7 +5157,7 @@
                         xlnx,lmb-awidth = <0x20>;
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr: ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr@f0280000 {
+                ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr: ps-wizard-0-pmcps-0-psv-pmc-ram-data-cntlr@f0280000 {
                         phandle = <0x14d>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,write-access = <0x2>;
@@ -5096,7 +5190,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr: ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr@f0200000 {
+                ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr: ps-wizard-0-pmcps-0-psv-pmc-ram-instr-cntlr@f0200000 {
                         phandle = <0x14e>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,write-access = <0x2>;
@@ -5129,7 +5223,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0: ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0@f0303000 {
+                ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0: ps-wizard-0-pmcps-0-psv-pmc-tmr-manager-0@f0303000 {
                         phandle = <0x14f>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,use-debug-disable = <0x0>;
@@ -5165,7 +5259,7 @@
                         xlnx,lmb-awidth = <0x20>;
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_global_reg: ps_wizard_0_pmcps_0_psv_psm_global_reg@ffc90000 {
+                ps_wizard_0_pmcps_0_psv_psm_global_reg: ps-wizard-0-pmcps-0-psv-psm-global-reg@ffc90000 {
                         phandle = <0x6d>;
                         compatible = "xlnx,psv-psm-global-reg-11.0";
                         status = "okay";
@@ -5174,7 +5268,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_psm_global_reg";
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_iomodule_0: ps_wizard_0_pmcps_0_psv_psm_iomodule_0@ffc80000 {
+                ps_wizard_0_pmcps_0_psv_psm_iomodule_0: ps-wizard-0-pmcps-0-psv-psm-iomodule-0@ffc80000 {
                         phandle = <0x7c>;
                         xlnx,gpo4-size = <0x20>;
                         xlnx,tmr = <0x0>;
@@ -5289,7 +5383,7 @@
                         xlnx,lmb-awidth = <0x20>;
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0: ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0@ffcd0000 {
+                ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0: ps-wizard-0-pmcps-0-psv-psm-tmr-inject-0@ffcd0000 {
                         phandle = <0x7e>;
                         compatible = "xlnx,tmr-inject-11.0", "xlnx,tmr-inject-1.0";
                         xlnx,cpu-id = <0x1>;
@@ -5305,7 +5399,7 @@
                         xlnx,lmb-awidth = <0x20>;
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0: ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0@ffcc0000 {
+                ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0: ps-wizard-0-pmcps-0-psv-psm-tmr-manager-0@ffcc0000 {
                         phandle = <0x7d>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,use-debug-disable = <0x0>;
@@ -5341,7 +5435,7 @@
                         xlnx,lmb-awidth = <0x20>;
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep: ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep@ffe10000 {
+                ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep: ps-wizard-0-pmcps-0-psv-r5-0-atcm-lockstep@ffe10000 {
                         phandle = <0x150>;
                         compatible = "xlnx,psv-r5-0-atcm-lockstep-11.0", "mmio-sram";
                         status = "okay";
@@ -5351,7 +5445,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_atcm: ps_wizard_0_pmcps_0_psv_r5_0_atcm@0 {
+                ps_wizard_0_pmcps_0_psv_r5_0_atcm: psv-r5-0-atcm@0 {
                         phandle = <0x151>;
                         compatible = "xlnx,psv-r5-tcm-11.0";
                         status = "okay";
@@ -5360,7 +5454,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_atcm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep: ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep@ffe30000 {
+                ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep: ps-wizard-0-pmcps-0-psv-r5-0-btcm-lockstep@ffe30000 {
                         phandle = <0x152>;
                         compatible = "xlnx,psv-r5-0-btcm-lockstep-11.0", "mmio-sram";
                         status = "okay";
@@ -5370,7 +5464,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_btcm: ps_wizard_0_pmcps_0_psv_r5_0_btcm@20000 {
+                ps_wizard_0_pmcps_0_psv_r5_0_btcm: psv-r5-0-btcm@20000 {
                         phandle = <0x153>;
                         compatible = "xlnx,psv-r5-tcm-11.0";
                         status = "okay";
@@ -5379,7 +5473,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_btcm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_data_cache: ps_wizard_0_pmcps_0_psv_r5_0_data_cache@ffe50000 {
+                ps_wizard_0_pmcps_0_psv_r5_0_data_cache: ps-wizard-0-pmcps-0-psv-r5-0-data-cache@ffe50000 {
                         phandle = <0x83>;
                         compatible = "xlnx,psv-r5-0-data-cache-11.0";
                         status = "okay";
@@ -5388,7 +5482,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_data_cache";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache: ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache@ffe40000 {
+                ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache: ps-wizard-0-pmcps-0-psv-r5-0-instruction-cache@ffe40000 {
                         phandle = <0x82>;
                         compatible = "xlnx,psv-r5-0-instruction-cache-11.0";
                         status = "okay";
@@ -5397,7 +5491,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_1_atcm: ps_wizard_0_pmcps_0_psv_r5_1_atcm@0 {
+                ps_wizard_0_pmcps_0_psv_r5_1_atcm: psv-r5-1-atcm@0 {
                         phandle = <0x154>;
                         compatible = "xlnx,psv-r5-tcm-11.0";
                         status = "okay";
@@ -5406,7 +5500,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_1_atcm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_1_btcm: ps_wizard_0_pmcps_0_psv_r5_1_btcm@20000 {
+                ps_wizard_0_pmcps_0_psv_r5_1_btcm: psv-r5-1-btcm@20000 {
                         phandle = <0x155>;
                         compatible = "xlnx,psv-r5-tcm-11.0";
                         status = "okay";
@@ -5415,7 +5509,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_1_btcm";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_1_data_cache: ps_wizard_0_pmcps_0_psv_r5_1_data_cache@ffed0000 {
+                ps_wizard_0_pmcps_0_psv_r5_1_data_cache: ps-wizard-0-pmcps-0-psv-r5-1-data-cache@ffed0000 {
                         phandle = <0x85>;
                         compatible = "xlnx,psv-r5-1-data-cache-11.0";
                         status = "okay";
@@ -5424,7 +5518,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_1_data_cache";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache: ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache@ffec0000 {
+                ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache: ps-wizard-0-pmcps-0-psv-r5-1-instruction-cache@ffec0000 {
                         phandle = <0x84>;
                         compatible = "xlnx,psv-r5-1-instruction-cache-11.0";
                         status = "okay";
@@ -5433,7 +5527,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache";
                 };
 
-                ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0: ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0@0 {
+                ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0: ps-wizard-0-pmcps-0-psv-r5-tcm-ram-0@0 {
                         phandle = <0x156>;
                         compatible = "xlnx,psv-r5-tcm-11.0";
                         status = "okay";
@@ -5442,7 +5536,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr: ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr@ffc20000 {
+                ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr: ps-wizard-0-pmcps-0-psv-psm-ram-data-cntlr@ffc20000 {
                         phandle = <0x7b>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,write-access = <0x2>;
@@ -5475,7 +5569,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr";
                 };
 
-                ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr: ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr@ffc00000 {
+                ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr: ps-wizard-0-pmcps-0-psv-psm-ram-instr-cntlr@ffc00000 {
                         phandle = <0x7a>;
                         xlnx,edk-special = "BRAM_CTRL";
                         xlnx,write-access = <0x2>;
@@ -5508,7 +5602,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr";
                 };
 
-                ps_wizard_0_pmcps_0_psv_rpu_0: ps_wizard_0_pmcps_0_psv_rpu_0@ff9a0000 {
+                ps_wizard_0_pmcps_0_psv_rpu_0: ps-wizard-0-pmcps-0-psv-rpu-0@ff9a0000 {
                         phandle = <0x62>;
                         compatible = "xlnx,psv-rpu-11.0";
                         status = "okay";
@@ -5517,7 +5611,7 @@
                         xlnx,name = "ps_wizard_0_pmcps_0_psv_rpu_0";
                 };
 
-                ps_wizard_0_pmcps_0_psv_pmc_sha: ps_wizard_0_pmcps_0_psv_pmc_sha@f1210000 {
+                ps_wizard_0_pmcps_0_psv_pmc_sha: ps-wizard-0-pmcps-0-psv-pmc-sha@f1210000 {
                         phandle = <0x30>;
                         compatible = "xlnx,psv-pmc-sha-11.0";
                         status = "okay";
@@ -5674,7 +5768,7 @@
         };
 
         pl_alt_ref: pl-alt-ref {
-                phandle = <0xa5>;
+                phandle = <0xa7>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -5683,7 +5777,7 @@
         };
 
         ref: ref {
-                phandle = <0xa4>;
+                phandle = <0xa6>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -5692,7 +5786,7 @@
         };
 
         rtc_clk: rtc-clk {
-                phandle = <0x8d>;
+                phandle = <0x8f>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -5701,7 +5795,7 @@
         };
 
         can0_clk: can0-clk {
-                phandle = <0x8a>;
+                phandle = <0x8c>;
                 #clock-cells = <0x0>;
                 compatible = "fixed-factor-clock";
                 clocks = <&versal_clk 0x60>;
@@ -5711,7 +5805,7 @@
         };
 
         can1_clk: can1-clk {
-                phandle = <0x8b>;
+                phandle = <0x8d>;
                 #clock-cells = <0x0>;
                 compatible = "fixed-factor-clock";
                 clocks = <&versal_clk 0x61>;
@@ -5746,7 +5840,7 @@
                         };
 
                         versal_reset: reset-controller {
-                                phandle = <0x8e>;
+                                phandle = <0x90>;
                                 compatible = "xlnx,versal-reset";
                                 #reset-cells = <0x1>;
                         };
@@ -5881,11 +5975,11 @@
                 mmc0 = "/axi/mmc@f1050000";
                 usb0 = "/axi/usb@ff9d0000";
                 rtc0 = "/axi/rtc@f12a0000";
-                nvmem0 = "/axi/i2c@f1000000/i2c-arbitrator@72/i2c-arb/eeprom@54";
+                nvmem0 = "/axi/i2c@ff030000/i2c-arbitrator@72/i2c-arb/eeprom@54";
         };
 
         vdd_usb_hub: regulator-vdd-usb-hub {
-                phandle = <0x8f>;
+                phandle = <0x91>;
                 compatible = "regulator-fixed";
                 regulator-name = "vdd_usb_hub";
                 regulator-min-microvolt = <0x325aa0>;
@@ -5895,7 +5989,7 @@
         };
 
         vdd2_usb_hub: regulator-vdd2-usb-hub {
-                phandle = <0x90>;
+                phandle = <0x92>;
                 compatible = "regulator-fixed";
                 regulator-name = "vdd2_usb_hub";
                 regulator-min-microvolt = <0x124f80>;
@@ -5917,7 +6011,7 @@
                 cpus_r5_0 = "/cpus-r5@0";
                 psv_cortexr5_0 = "/cpus-r5@0/cpu@0";
                 cpus_r5_1 = "/cpus-r5@1";
-                psv_cortexr5_1 = "/cpus-r5@1/cpu@1";
+                psv_cortexr5_1 = "/cpus-r5@1/cpu@0";
                 cpu_opp_table = "/opp-table-cpu";
                 dcc = "/dcc";
                 fpga = "/fpga-region";
@@ -5958,12 +6052,12 @@
                 gpio1 = "/axi/gpio@f1020000";
                 i2c0 = "/axi/i2c@ff020000";
                 i2c1 = "/axi/i2c@ff030000";
+                tcal6408_pcie = "/axi/i2c@ff030000/gpio@20";
+                rc31312_i2c = "/axi/i2c@ff030000/i2c-mux@73/i2c@0";
+                i2carb = "/axi/i2c@ff030000/i2c-arbitrator@72";
+                i2carb1 = "/axi/i2c@ff030000/i2c-arbitrator@72/i2c-arb";
+                eeprom = "/axi/i2c@ff030000/i2c-arbitrator@72/i2c-arb/eeprom@54";
                 i2c2 = "/axi/i2c@f1000000";
-                tcal6408_pcie = "/axi/i2c@f1000000/gpio@20";
-                rc31312_i2c = "/axi/i2c@f1000000/i2c-mux@73/i2c@0";
-                i2carb = "/axi/i2c@f1000000/i2c-arbitrator@72";
-                i2carb1 = "/axi/i2c@f1000000/i2c-arbitrator@72/i2c-arb";
-                eeprom = "/axi/i2c@f1000000/i2c-arbitrator@72/i2c-arb/eeprom@54";
                 mc0 = "/axi/memory-controller@f6150000";
                 mc1 = "/axi/memory-controller@f62c0000";
                 mc2 = "/axi/memory-controller@f6430000";
@@ -5993,8 +6087,8 @@
                 hub_2_0 = "/axi/usb@ff9d0000/usb@fe200000/hub@1";
                 cpm_pciea = "/axi/pci@fca10000";
                 pcie_intc_0 = "/axi/pci@fca10000/interrupt-controller";
-                cpm5_pcie = "/axi/pcie@fcdd0000";
-                pcie_intc_2 = "/axi/pcie@fcdd0000/interrupt-controller";
+                cpm6_pcie = "/axi/pcie@fcdd0000";
+                pcie_intc_3 = "/axi/pcie@fcdd0000/interrupt-controller";
                 watchdog = "/axi/watchdog@fd4d0000";
                 watchdog1 = "/axi/watchdog@ff120000";
                 xilsem_edac = "/axi/edac@f2014050";
@@ -6140,90 +6234,90 @@
                 ipi_6_to_ipi_pmc_nobuf = "/axi/mailbox@ff3a0000/child@ff390000";
                 ipi_6_to_ipi_psm = "/axi/mailbox@ff3a0000/child@ff310000";
                 coresight = "/axi/coresight@f0800000";
-                ps_wizard_0_pmcps_0_psv_pmc_aes = "/axi/ps_wizard_0_pmcps_0_psv_pmc_aes@f11e0000";
-                ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl = "/axi/ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl@f11f0000";
-                ps_wizard_0_pmcps_0_psv_cpm6 = "/axi/ps_wizard_0_pmcps_0_psv_cpm6@fc000000";
-                ps_wizard_0_pmcps_0_psv_crf_0 = "/axi/ps_wizard_0_pmcps_0_psv_crf_0@fd1a0000";
-                ps_wizard_0_pmcps_0_psv_crl_0 = "/axi/ps_wizard_0_pmcps_0_psv_crl_0@ff5e0000";
-                ps_wizard_0_pmcps_0_psv_crp_0 = "/axi/ps_wizard_0_pmcps_0_psv_crp_0@f1260000";
-                ps_wizard_0_pmcps_0_psv_coresight_a720_cti = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a720_cti@f0d10000";
-                ps_wizard_0_pmcps_0_psv_coresight_a720_dbg = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a720_dbg@f0d00000";
-                ps_wizard_0_pmcps_0_psv_coresight_a720_etm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a720_etm@f0d30000";
-                ps_wizard_0_pmcps_0_psv_coresight_a720_pmu = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a720_pmu@f0d20000";
-                ps_wizard_0_pmcps_0_psv_coresight_a721_cti = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a721_cti@f0d50000";
-                ps_wizard_0_pmcps_0_psv_coresight_a721_dbg = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a721_dbg@f0d40000";
-                ps_wizard_0_pmcps_0_psv_coresight_a721_etm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a721_etm@f0d70000";
-                ps_wizard_0_pmcps_0_psv_coresight_a721_pmu = "/axi/ps_wizard_0_pmcps_0_psv_coresight_a721_pmu@f0d60000";
-                ps_wizard_0_pmcps_0_psv_coresight_apu_cti = "/axi/ps_wizard_0_pmcps_0_psv_coresight_apu_cti@f0ca0000";
-                ps_wizard_0_pmcps_0_psv_coresight_apu_ela = "/axi/ps_wizard_0_pmcps_0_psv_coresight_apu_ela@f0c60000";
-                ps_wizard_0_pmcps_0_psv_coresight_apu_etf = "/axi/ps_wizard_0_pmcps_0_psv_coresight_apu_etf@f0c30000";
-                ps_wizard_0_pmcps_0_psv_coresight_apu_fun = "/axi/ps_wizard_0_pmcps_0_psv_coresight_apu_fun@f0c20000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_atm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_atm@f0f80000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a@f0fa0000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d@f0fd0000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a@f0f40000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b@f0f50000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c@f0f60000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d@f0f70000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_fun = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_fun@f0f20000";
-                ps_wizard_0_pmcps_0_psv_coresight_cpm_rom = "/axi/ps_wizard_0_pmcps_0_psv_coresight_cpm_rom@f0f00000";
-                ps_wizard_0_pmcps_0_psv_coresight_fpd_atm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_fpd_atm@f0b80000";
-                ps_wizard_0_pmcps_0_psv_coresight_fpd_stm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_fpd_stm@f0b70000";
-                ps_wizard_0_pmcps_0_psv_coresight_lpd_atm = "/axi/ps_wizard_0_pmcps_0_psv_coresight_lpd_atm@f0980000";
-                ps_wizard_0_pmcps_0_psv_dbi0 = "/axi/ps_wizard_0_pmcps_0_psv_dbi0@0";
-                ps_wizard_0_pmcps_0_psv_dbi1 = "/axi/ps_wizard_0_pmcps_0_psv_dbi1@0";
-                ps_wizard_0_pmcps_0_psv_pmc_rsa = "/axi/ps_wizard_0_pmcps_0_psv_pmc_rsa@f1200000";
-                ps_wizard_0_pmcps_0_psv_pmc_efuse_cache = "/axi/ps_wizard_0_pmcps_0_psv_pmc_efuse_cache@f1250000";
-                ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl = "/axi/ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl@f1240000";
-                ps_wizard_0_pmcps_0_psv_fpd_afi_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_afi_0@fd360000";
-                ps_wizard_0_pmcps_0_psv_fpd_afi_2 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_afi_2@fd380000";
-                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0@a4000000";
-                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2@b0000000";
-                ps_wizard_0_pmcps_0_psv_apu_0 = "/axi/ps_wizard_0_pmcps_0_psv_apu_0@fd5c0000";
-                ps_wizard_0_pmcps_0_psv_fpd_cci_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_cci_0@fd5e0000";
-                ps_wizard_0_pmcps_0_psv_fpd_gpv_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_gpv_0@fd700000";
-                ps_wizard_0_pmcps_0_psv_fpd_slcr_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_slcr_0@fd610000";
-                ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0@fd690000";
-                ps_wizard_0_pmcps_0_psv_fpd_smmu_0 = "/axi/ps_wizard_0_pmcps_0_psv_fpd_smmu_0@fd5f0000";
-                ps_wizard_0_pmcps_0_psv_scntr_0 = "/axi/ps_wizard_0_pmcps_0_psv_scntr_0@ff130000";
-                ps_wizard_0_pmcps_0_psv_scntrs_0 = "/axi/ps_wizard_0_pmcps_0_psv_scntrs_0@ff140000";
-                ps_wizard_0_pmcps_0_psv_ipi_buffer = "/axi/ps_wizard_0_pmcps_0_psv_ipi_buffer@ff3f0000";
-                ps_wizard_0_pmcps_0_psv_lpd_afi_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_afi_0@ff9b0000";
-                ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0@80000000";
-                ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0@ff0a0000";
-                ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0@ff080000";
-                ps_wizard_0_pmcps_0_psv_lpd_slcr_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_slcr_0@ff410000";
-                ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0 = "/axi/ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0@ff510000";
-                ps_wizard_0_pmcps_0_psv_ocm_ctrl = "/axi/ps_wizard_0_pmcps_0_psv_ocm_ctrl@ff960000";
-                ps_wizard_0_pmcps_0_pl_cpm = "/axi/ps_wizard_0_pmcps_0_pl_cpm@0";
-                ps_wizard_0_pmcps_0_psv_pmc_global_0 = "/axi/ps_wizard_0_pmcps_0_psv_pmc_global_0@f1110000";
-                ps_wizard_0_pmcps_0_psv_pmc_ram = "/axi/ps_wizard_0_pmcps_0_psv_pmc_ram@f2000000";
-                ps_wizard_0_pmcps_0_psv_pmc_ram_npi = "/axi/ps_wizard_0_pmcps_0_psv_pmc_ram_npi@f6000000";
-                ps_wizard_0_pmcps_0_psv_pmc_slave_boot = "/axi/ps_wizard_0_pmcps_0_psv_pmc_slave_boot@f1220000";
-                ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream = "/axi/ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream@f2100000";
-                ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0 = "/axi/ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0@f0083000";
-                ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr = "/axi/ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr@f0280000";
-                ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr = "/axi/ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr@f0200000";
-                ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0 = "/axi/ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0@f0303000";
-                ps_wizard_0_pmcps_0_psv_psm_global_reg = "/axi/ps_wizard_0_pmcps_0_psv_psm_global_reg@ffc90000";
-                ps_wizard_0_pmcps_0_psv_psm_iomodule_0 = "/axi/ps_wizard_0_pmcps_0_psv_psm_iomodule_0@ffc80000";
-                ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0 = "/axi/ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0@ffcd0000";
-                ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0 = "/axi/ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0@ffcc0000";
-                ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep@ffe10000";
-                ps_wizard_0_pmcps_0_psv_r5_0_atcm = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_atcm@0";
-                ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep@ffe30000";
-                ps_wizard_0_pmcps_0_psv_r5_0_btcm = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_btcm@20000";
-                ps_wizard_0_pmcps_0_psv_r5_0_data_cache = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_data_cache@ffe50000";
-                ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache = "/axi/ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache@ffe40000";
-                ps_wizard_0_pmcps_0_psv_r5_1_atcm = "/axi/ps_wizard_0_pmcps_0_psv_r5_1_atcm@0";
-                ps_wizard_0_pmcps_0_psv_r5_1_btcm = "/axi/ps_wizard_0_pmcps_0_psv_r5_1_btcm@20000";
-                ps_wizard_0_pmcps_0_psv_r5_1_data_cache = "/axi/ps_wizard_0_pmcps_0_psv_r5_1_data_cache@ffed0000";
-                ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache = "/axi/ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache@ffec0000";
-                ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0 = "/axi/ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0@0";
-                ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr = "/axi/ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr@ffc20000";
-                ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr = "/axi/ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr@ffc00000";
-                ps_wizard_0_pmcps_0_psv_rpu_0 = "/axi/ps_wizard_0_pmcps_0_psv_rpu_0@ff9a0000";
-                ps_wizard_0_pmcps_0_psv_pmc_sha = "/axi/ps_wizard_0_pmcps_0_psv_pmc_sha@f1210000";
+                ps_wizard_0_pmcps_0_psv_pmc_aes = "/axi/ps-wizard-0-pmcps-0-psv-pmc-aes@f11e0000";
+                ps_wizard_0_pmcps_0_psv_pmc_bbram_ctrl = "/axi/ps-wizard-0-pmcps-0-psv-pmc-bbram-ctrl@f11f0000";
+                ps_wizard_0_pmcps_0_psv_cpm6 = "/axi/ps-wizard-0-pmcps-0-psv-cpm6@0";
+                ps_wizard_0_pmcps_0_psv_crf_0 = "/axi/ps-wizard-0-pmcps-0-psv-crf-0@fd1a0000";
+                ps_wizard_0_pmcps_0_psv_crl_0 = "/axi/ps-wizard-0-pmcps-0-psv-crl-0@ff5e0000";
+                ps_wizard_0_pmcps_0_psv_crp_0 = "/axi/ps-wizard-0-pmcps-0-psv-crp-0@f1260000";
+                ps_wizard_0_pmcps_0_psv_coresight_a720_cti = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a720-cti@f0d10000";
+                ps_wizard_0_pmcps_0_psv_coresight_a720_dbg = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a720-dbg@f0d00000";
+                ps_wizard_0_pmcps_0_psv_coresight_a720_etm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a720-etm@f0d30000";
+                ps_wizard_0_pmcps_0_psv_coresight_a720_pmu = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a720-pmu@f0d20000";
+                ps_wizard_0_pmcps_0_psv_coresight_a721_cti = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a721-cti@f0d50000";
+                ps_wizard_0_pmcps_0_psv_coresight_a721_dbg = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a721-dbg@f0d40000";
+                ps_wizard_0_pmcps_0_psv_coresight_a721_etm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a721-etm@f0d70000";
+                ps_wizard_0_pmcps_0_psv_coresight_a721_pmu = "/axi/ps-wizard-0-pmcps-0-psv-coresight-a721-pmu@f0d60000";
+                ps_wizard_0_pmcps_0_psv_coresight_apu_cti = "/axi/ps-wizard-0-pmcps-0-psv-coresight-apu-cti@f0ca0000";
+                ps_wizard_0_pmcps_0_psv_coresight_apu_ela = "/axi/ps-wizard-0-pmcps-0-psv-coresight-apu-ela@f0c60000";
+                ps_wizard_0_pmcps_0_psv_coresight_apu_etf = "/axi/ps-wizard-0-pmcps-0-psv-coresight-apu-etf@f0c30000";
+                ps_wizard_0_pmcps_0_psv_coresight_apu_fun = "/axi/ps-wizard-0-pmcps-0-psv-coresight-apu-fun@f0c20000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_atm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-atm@f0f80000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2a = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-cti2a@f0fa0000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_cti2d = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-cti2d@f0fd0000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2a = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2a@f0f40000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2b = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2b@f0f50000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2c = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2c@f0f60000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_ela2d = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-ela2d@f0f70000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_fun = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-fun@f0f20000";
+                ps_wizard_0_pmcps_0_psv_coresight_cpm_rom = "/axi/ps-wizard-0-pmcps-0-psv-coresight-cpm-rom@f0f00000";
+                ps_wizard_0_pmcps_0_psv_coresight_fpd_atm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-fpd-atm@f0b80000";
+                ps_wizard_0_pmcps_0_psv_coresight_fpd_stm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-fpd-stm@f0b70000";
+                ps_wizard_0_pmcps_0_psv_coresight_lpd_atm = "/axi/ps-wizard-0-pmcps-0-psv-coresight-lpd-atm@f0980000";
+                ps_wizard_0_pmcps_0_psv_dbi0 = "/axi/ps-wizard-0-pmcps-0-psv-dbi0@0";
+                ps_wizard_0_pmcps_0_psv_dbi1 = "/axi/ps-wizard-0-pmcps-0-psv-dbi1@0";
+                ps_wizard_0_pmcps_0_psv_pmc_rsa = "/axi/ps-wizard-0-pmcps-0-psv-pmc-rsa@f1200000";
+                ps_wizard_0_pmcps_0_psv_pmc_efuse_cache = "/axi/ps-wizard-0-pmcps-0-psv-pmc-efuse-cache@f1250000";
+                ps_wizard_0_pmcps_0_psv_pmc_efuse_ctrl = "/axi/ps-wizard-0-pmcps-0-psv-pmc-efuse-ctrl@f1240000";
+                ps_wizard_0_pmcps_0_psv_fpd_afi_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-afi-0@fd360000";
+                ps_wizard_0_pmcps_0_psv_fpd_afi_2 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-afi-2@fd380000";
+                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-afi-mem-0@a4000000";
+                ps_wizard_0_pmcps_0_psv_fpd_afi_mem_2 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-afi-mem-2@b0000000";
+                ps_wizard_0_pmcps_0_psv_apu_0 = "/axi/ps-wizard-0-pmcps-0-psv-apu-0@fd5c0000";
+                ps_wizard_0_pmcps_0_psv_fpd_cci_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-cci-0@fd5e0000";
+                ps_wizard_0_pmcps_0_psv_fpd_gpv_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-gpv-0@fd700000";
+                ps_wizard_0_pmcps_0_psv_fpd_slcr_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-slcr-0@fd610000";
+                ps_wizard_0_pmcps_0_psv_fpd_slcr_secure_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-slcr-secure-0@fd690000";
+                ps_wizard_0_pmcps_0_psv_fpd_smmu_0 = "/axi/ps-wizard-0-pmcps-0-psv-fpd-smmu-0@fd5f0000";
+                ps_wizard_0_pmcps_0_psv_scntr_0 = "/axi/ps-wizard-0-pmcps-0-psv-scntr-0@ff130000";
+                ps_wizard_0_pmcps_0_psv_scntrs_0 = "/axi/ps-wizard-0-pmcps-0-psv-scntrs-0@ff140000";
+                ps_wizard_0_pmcps_0_psv_ipi_buffer = "/axi/ps-wizard-0-pmcps-0-psv-ipi-buffer@ff3f0000";
+                ps_wizard_0_pmcps_0_psv_lpd_afi_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-afi-0@ff9b0000";
+                ps_wizard_0_pmcps_0_psv_lpd_afi_mem_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-afi-mem-0@80000000";
+                ps_wizard_0_pmcps_0_psv_lpd_iou_secure_slcr_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-iou-secure-slcr-0@ff0a0000";
+                ps_wizard_0_pmcps_0_psv_lpd_iou_slcr_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-iou-slcr-0@ff080000";
+                ps_wizard_0_pmcps_0_psv_lpd_slcr_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-slcr-0@ff410000";
+                ps_wizard_0_pmcps_0_psv_lpd_slcr_secure_0 = "/axi/ps-wizard-0-pmcps-0-psv-lpd-slcr-secure-0@ff510000";
+                ps_wizard_0_pmcps_0_psv_ocm_ctrl = "/axi/ps-wizard-0-pmcps-0-psv-ocm-ctrl@ff960000";
+                ps_wizard_0_pmcps_0_pl_cpm = "/axi/ps-wizard-0-pmcps-0-pl-cpm@0";
+                ps_wizard_0_pmcps_0_psv_pmc_global_0 = "/axi/ps-wizard-0-pmcps-0-psv-pmc-global-0@f1110000";
+                ps_wizard_0_pmcps_0_psv_pmc_ram = "/axi/ps-wizard-0-pmcps-0-psv-pmc-ram@f2000000";
+                ps_wizard_0_pmcps_0_psv_pmc_ram_npi = "/axi/ps-wizard-0-pmcps-0-psv-pmc-ram-npi@f6000000";
+                ps_wizard_0_pmcps_0_psv_pmc_slave_boot = "/axi/ps-wizard-0-pmcps-0-psv-pmc-slave-boot@f1220000";
+                ps_wizard_0_pmcps_0_psv_pmc_slave_boot_stream = "/axi/ps-wizard-0-pmcps-0-psv-pmc-slave-boot-stream@f2100000";
+                ps_wizard_0_pmcps_0_psv_pmc_tmr_inject_0 = "/axi/ps-wizard-0-pmcps-0-psv-pmc-tmr-inject-0@f0083000";
+                ps_wizard_0_pmcps_0_psv_pmc_ram_data_cntlr = "/axi/ps-wizard-0-pmcps-0-psv-pmc-ram-data-cntlr@f0280000";
+                ps_wizard_0_pmcps_0_psv_pmc_ram_instr_cntlr = "/axi/ps-wizard-0-pmcps-0-psv-pmc-ram-instr-cntlr@f0200000";
+                ps_wizard_0_pmcps_0_psv_pmc_tmr_manager_0 = "/axi/ps-wizard-0-pmcps-0-psv-pmc-tmr-manager-0@f0303000";
+                ps_wizard_0_pmcps_0_psv_psm_global_reg = "/axi/ps-wizard-0-pmcps-0-psv-psm-global-reg@ffc90000";
+                ps_wizard_0_pmcps_0_psv_psm_iomodule_0 = "/axi/ps-wizard-0-pmcps-0-psv-psm-iomodule-0@ffc80000";
+                ps_wizard_0_pmcps_0_psv_psm_tmr_inject_0 = "/axi/ps-wizard-0-pmcps-0-psv-psm-tmr-inject-0@ffcd0000";
+                ps_wizard_0_pmcps_0_psv_psm_tmr_manager_0 = "/axi/ps-wizard-0-pmcps-0-psv-psm-tmr-manager-0@ffcc0000";
+                ps_wizard_0_pmcps_0_psv_r5_0_atcm_lockstep = "/axi/ps-wizard-0-pmcps-0-psv-r5-0-atcm-lockstep@ffe10000";
+                ps_wizard_0_pmcps_0_psv_r5_0_atcm = "/axi/psv-r5-0-atcm@0";
+                ps_wizard_0_pmcps_0_psv_r5_0_btcm_lockstep = "/axi/ps-wizard-0-pmcps-0-psv-r5-0-btcm-lockstep@ffe30000";
+                ps_wizard_0_pmcps_0_psv_r5_0_btcm = "/axi/psv-r5-0-btcm@20000";
+                ps_wizard_0_pmcps_0_psv_r5_0_data_cache = "/axi/ps-wizard-0-pmcps-0-psv-r5-0-data-cache@ffe50000";
+                ps_wizard_0_pmcps_0_psv_r5_0_instruction_cache = "/axi/ps-wizard-0-pmcps-0-psv-r5-0-instruction-cache@ffe40000";
+                ps_wizard_0_pmcps_0_psv_r5_1_atcm = "/axi/psv-r5-1-atcm@0";
+                ps_wizard_0_pmcps_0_psv_r5_1_btcm = "/axi/psv-r5-1-btcm@20000";
+                ps_wizard_0_pmcps_0_psv_r5_1_data_cache = "/axi/ps-wizard-0-pmcps-0-psv-r5-1-data-cache@ffed0000";
+                ps_wizard_0_pmcps_0_psv_r5_1_instruction_cache = "/axi/ps-wizard-0-pmcps-0-psv-r5-1-instruction-cache@ffec0000";
+                ps_wizard_0_pmcps_0_psv_r5_tcm_ram_0 = "/axi/ps-wizard-0-pmcps-0-psv-r5-tcm-ram-0@0";
+                ps_wizard_0_pmcps_0_psv_psm_ram_data_cntlr = "/axi/ps-wizard-0-pmcps-0-psv-psm-ram-data-cntlr@ffc20000";
+                ps_wizard_0_pmcps_0_psv_psm_ram_instr_cntlr = "/axi/ps-wizard-0-pmcps-0-psv-psm-ram-instr-cntlr@ffc00000";
+                ps_wizard_0_pmcps_0_psv_rpu_0 = "/axi/ps-wizard-0-pmcps-0-psv-rpu-0@ff9a0000";
+                ps_wizard_0_pmcps_0_psv_pmc_sha = "/axi/ps-wizard-0-pmcps-0-psv-pmc-sha@f1210000";
                 psv_r5_0_atcm_global = "/psv_r5_0_atcm_global@ffe00000";
                 psv_r5_0_btcm_global = "/psv_r5_0_btcm_global@ffe20000";
                 psv_r5_1_atcm_global = "/psv_r5_1_atcm_global@ffe90000";

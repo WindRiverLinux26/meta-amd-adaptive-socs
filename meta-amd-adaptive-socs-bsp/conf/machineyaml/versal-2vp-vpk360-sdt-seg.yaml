@@ -1,10 +1,12 @@
 args:
-    - --hw-description https://edf.amd.com/sswreleases/rel-v2026.1/sdt/2026.1.1/2026.1.1_0904_1_09042047/external/versal-2vp-vpk360-sdt-seg/versal-2vp-vpk360-sdt-seg_2026.1.1_0904_1_09042047.tar.gz
+    - --hw-description https://edf.amd.com/sswreleases/rel-v2026.2/sdt/2026.2/2026.2_1107_1_11071152/external/versal-2vp-vpk360-sdt-seg/versal-2vp-vpk360-sdt-seg_2026.2_1107_1_11071152.tar.gz
     - --machine-name versal-2vp-vpk360-sdt-seg
-    - --require-machine versal-2vp-generic
     - -g full
 
 kconfig:
+    CONFIG_SUBSYSTEM_TF-A_MEMORY_SETTINGS: y
+    CONFIG_SUBSYSTEM_TF-A_MEM_BASE: '0x1600000'
+    CONFIG_SUBSYSTEM_TF-A_MEM_SIZE: '0x200000'
     CONFIG_SUBSYSTEM_BOOTMODE_8: y
 
 machine:
@@ -12,11 +14,6 @@ machine:
         Segmented SDT machine for the AMD Versal Premium VPK360
         evaluation kit: Cortex-A72 Linux plus MicroBlaze PMC/PSM
         firmware sub-machines.
-    pre:
-        BIF_TOPLEVEL_ATTR[id_code]:
-            comment: ID Code, can be found in SDTGen bif file
-            op: '='
-            val: "0x4c74093"
     post:
         QEMU_HW_DTB_PS:
             op: '='
